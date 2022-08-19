@@ -1,4 +1,4 @@
-This tutorial will take you step by step through the `Compute2D+Visualize.py` sample.
+This tutorial will take you step by step through the [2D : Visualization](2D-%3A-Visualization) sample.
 
 ## install / prequisites
 
