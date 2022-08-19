@@ -1,4 +1,4 @@
-<img src="assets/granite.png" width="80" align="center" style="display:block;"/>
+<img src="assets/granite.png" width="80" align="center"/>
 
 <h1 align="right"><a href="home">pygranite Wiki</a></h1>
 
