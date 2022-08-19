@@ -1,5 +1,3 @@
-<img src="assets/granite.png" width="60" align="right" style="display:block;"/>
-
 Welcome to the wiki pages, which contain documentation for the pygranite library, which is a library for fast trajectory computation of particles inside of windfields using cuda hardware acceleration based on Granite.
 
 ## system requirements
@@ -24,3 +22,4 @@ Can be found here in the wiki (see sidebar).
 ## tutorial
 
 A tutorial, going step by step through an example can be found here: [3D](tutorials/Getting-Started-3D) and [2D](tutorials/Getting-Started-2D).
+Some Examples can be found in the sidebar as well.
