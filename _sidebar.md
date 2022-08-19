@@ -29,3 +29,4 @@
     * [3D : Reverse Computation](3D-%3A-Reverse-Computation)
     * [3D : Topography Test](3D-%3A-Topography-Test)
     * [3D : Total Curvature](3D-%3A-Total-Curvature)
+    * [3D : Individual Curvature](3D-%3A-Individual-Curvature)
