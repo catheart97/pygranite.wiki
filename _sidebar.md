@@ -1,8 +1,8 @@
 #### [Home](home)
 * API Reference Python
   * Enumerations
-    * [Space](api/enum/Space)
-    * [Integrator](api/enum/Integrator)
+    * [Space](Space)
+    * [Integrator](Integrator)
     * [BorderMode](api/enum/BorderMode)
     * [CurvatureMode](api/enum/CurvatureMode)
     * [AbortReason](api/enum/AbortReason)
