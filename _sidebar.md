@@ -26,3 +26,4 @@
     * [pgt.py : pygranite toolkit](pgt.py-%3A-pygranite-toolkit)
     * [2D : Visualization](2D-%3A-Visualization)
     * [3D : Visualization](3D-%3A-Visualization)
+    * [3D : Reverse Computation](3D-%3A-Reverse-Computation)
