@@ -1,8 +1,6 @@
+<br/><br/>
 
-
-<p align="center">
-<img src="assets/granite.png" width="80"/>
-</p>
+<p align="center"><img src="assets/granite.png" width="80"/></p>
 <h1 align="right"><a href="home">pygranite Wiki</a></h1>
 
 ### Python API Reference
