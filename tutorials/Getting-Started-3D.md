@@ -1,4 +1,4 @@
-This tutorial will take you step by step through the `Compute3D+Visualize.py` sample.
+This tutorial will take you step by step through the [3D : Visualization](3D-%3A-Visualization) sample.
 
 ## install / prequisites
 
