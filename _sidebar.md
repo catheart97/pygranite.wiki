@@ -17,7 +17,7 @@
   * Interfaces 
     * [WindfieldLoader](api/interface/WindfieldLoader)
     * [ComputeLoader](api/interface/ComputeLoader)
-* [Build & Contributions](Build)
+* [Build](Build)
 * [Changelog](Changelog)
 * Tutorials
     * [Getting Started 3D](tutorials/Getting-Started-3D)
