@@ -5,6 +5,8 @@ macOS is not supported.
 
 ### Windows 
 
+**NOTE** That the first import of the application will be slow due to caching.
+
 * CUDA capable GPU (compute capability >= 7.5)
 * CUDA Toolkit 11.2
 * At least 16GB RAM
