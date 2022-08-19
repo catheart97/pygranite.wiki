@@ -1,7 +1,9 @@
 #### [pygranite Wiki](home)
 
 #### Python API Reference
-##### Enumerations
+
+<h5 align="right">Enumerations</h5>
+
 * [Space](Space)
 * [Integrator](Integrator)
 * [BorderMode](BorderMode)
@@ -9,13 +11,17 @@
 * [AbortReason](AbortReason)
 * [AbortMode](AbortMode)
 * [UpLiftMode](UpLiftMode)
-##### Classes
+
+<h5 align="right">Classes</h5>
+
 * [IntegratorSettings](IntegratorSettings)
 * [TrajectoryIntegrator](TrajectoryIntegrator)
 * [CauchyGreenProperties](CauchyGreenProperties)
 * [CauchyGreenIntegrator](CauchyGreenIntegrator)
 * [TrajectorySet](TrajectorySet)
-##### Interfaces 
+
+<h5 align="right">Interfaces</h5>
+
 * [WindfieldLoader](WindfieldLoader)
 * [ComputeLoader](ComputeLoader)
 
