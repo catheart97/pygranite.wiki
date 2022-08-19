@@ -1,4 +1,4 @@
-### [pygranite Wiki](home)
+<h2 align="right"><a href="home">pygranite Wiki</a></h2>
 
 ### Python API Reference
 
