@@ -46,5 +46,5 @@
 * [3D : Individual Curvature](3D-%3A-Individual-Curvature)
 * [3D : Length](3D-%3A-Length)
 * [3D : Lift](3D-%3A-Lift)
-
+* [3D : GPU Custom Computations](3D-%3A-GPU-Custom-Computations)
 <br/>
