@@ -23,5 +23,5 @@
     * [Getting Started 3D](Getting-Started-3D)
     * [Getting Started 2D](Getting-Started-2D)
 * Examples
-    * [pgt.py - pygranite toolkit](pgt)
-    * [2D Visualization](2D-%3A-Visualization)
+    * [pgt.py : pygranite toolkit](pgt)
+    * [2D : Visualization](2D-%3A-Visualization)
