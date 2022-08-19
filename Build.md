@@ -32,7 +32,7 @@ macOS is not supported.
 
 First, clone the repository:
 ```
-git clone --recurse-submodules git@gitlab.rlp.net:granite/pygranite.git
+git clone --recurse-submodules git@github.com:catheart97/pygranite.git
 cd pygranite
 ```
 
