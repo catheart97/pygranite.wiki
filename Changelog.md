@@ -1,6 +1,6 @@
 ### Version 1.4.2 (Open Source Release)
 
-Fixed bug in AdditionalCompute that led the wrong values for u, v, w be returned when using sphere coordinates.
+* Fixed bug in AdditionalCompute that led the wrong values for u, v, w be returned when using sphere coordinates.
 
 ### Version 1.4.1
 
@@ -96,7 +96,7 @@ Fixed bug in AdditionalCompute that led the wrong values for u, v, w be returned
 ### Version 0.1.1
 
 * Added Windows support.
-* Tutorial is now available under <https://gitlab.rlp.net/granite/pygranite/-/wikis/tutorial>.
+* Tutorial is now available on the wiki pages.
 
 ### Version 0.1.0
 
