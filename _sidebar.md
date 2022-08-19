@@ -2,7 +2,7 @@
 
 ### Python API Reference
 
-<h4 align="right">Enumerations</h4>
+<h4>Enumerations</h4>
 
 * [Space](Space)
 * [Integrator](Integrator)
@@ -12,7 +12,7 @@
 * [AbortMode](AbortMode)
 * [UpLiftMode](UpLiftMode)
 
-<h4 align="right">Classes</h4>
+<h4>Classes</h4>
 
 * [IntegratorSettings](IntegratorSettings)
 * [TrajectoryIntegrator](TrajectoryIntegrator)
@@ -20,14 +20,14 @@
 * [CauchyGreenIntegrator](CauchyGreenIntegrator)
 * [TrajectorySet](TrajectorySet)
 
-<h4 align="right">Interfaces</h4>
+<h4>Interfaces</h4>
 
 * [WindfieldLoader](WindfieldLoader)
 * [ComputeLoader](ComputeLoader)
 
-### [Build](Build)
-
-### [Changelog](Changelog)
+### Version & Build Information
+* [Build](Build)
+* [Changelog](Changelog)
 
 ### Tutorials
 * [Getting Started 2D](Getting-Started-2D)
