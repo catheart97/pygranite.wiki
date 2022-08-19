@@ -45,5 +45,6 @@
 * [3D : Total Curvature](3D-%3A-Total-Curvature)
 * [3D : Individual Curvature](3D-%3A-Individual-Curvature)
 * [3D : Length](3D-%3A-Length)
+* [3D : Lift](3D-%3A-Lift)
 
 <br/>
