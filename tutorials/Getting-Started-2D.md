@@ -1,4 +1,4 @@
-This tutorial will take you step by step through the [2D : Visualization](2D-%3A-Visualization) sample.
+This tutorial will take you step by step through the [2D : Visualization](2D-%3A-Visualization) example.
 
 ## install / prequisites
 
