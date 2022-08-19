@@ -1,8 +1,8 @@
-#### [pygranite Wiki](home)
+### [pygranite Wiki](home)
 
-#### Python API Reference
+### Python API Reference
 
-<h5 align="right">Enumerations</h5>
+<h4 align="right">Enumerations</h4>
 
 * [Space](Space)
 * [Integrator](Integrator)
@@ -12,7 +12,7 @@
 * [AbortMode](AbortMode)
 * [UpLiftMode](UpLiftMode)
 
-<h5 align="right">Classes</h5>
+<h4 align="right">Classes</h4>
 
 * [IntegratorSettings](IntegratorSettings)
 * [TrajectoryIntegrator](TrajectoryIntegrator)
@@ -20,20 +20,20 @@
 * [CauchyGreenIntegrator](CauchyGreenIntegrator)
 * [TrajectorySet](TrajectorySet)
 
-<h5 align="right">Interfaces</h5>
+<h4 align="right">Interfaces</h4>
 
 * [WindfieldLoader](WindfieldLoader)
 * [ComputeLoader](ComputeLoader)
 
-#### [Build](Build)
+### [Build](Build)
 
-#### [Changelog](Changelog)
+### [Changelog](Changelog)
 
-#### Tutorials
+### Tutorials
 * [Getting Started 2D](Getting-Started-2D)
 * [Getting Started 3D](Getting-Started-3D)
 
-#### Examples
+### Examples
 * [pgt.py : pygranite toolkit](pgt.py-%3A-pygranite-toolkit)
 * [2D : Visualization](2D-%3A-Visualization)
 * [3D : Visualization](3D-%3A-Visualization)
