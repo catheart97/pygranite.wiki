@@ -21,5 +21,5 @@ Can be found here in the wiki (see sidebar).
 
 ## tutorial
 
-A tutorial, going step by step through an example can be found here: [3D](tutorials/Getting-Started-3D) and [2D](tutorials/Getting-Started-2D).
+A tutorial, going step by step through an example can be found here: [3D](Getting-Started-3D) and [2D](Getting-Started-2D).
 Some Examples can be found in the sidebar as well.
