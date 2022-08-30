@@ -26,13 +26,10 @@ In the upper example a lot of needed configuration is left out.
 Radius for spherical coordinate transform, when set to <= zero, spherical coordinates are disabled. (Default is 0)
 
 The computation is done the following way:
-```math
-\frac{d\lambda}{dt}=\frac{180u}{\pi R} \cdot \frac{1}{\cos\left(\phi\cdot\frac{2\pi}{360}\right)}
-```
-```math
-\frac{d\phi}{dt}=\frac{180 v}{\pi R}
-```
-where $`u`$ and $`v`$ denote the radial speeds and $`\phi`$ the current latitude position.
+$$\frac{d\lambda}{dt}=\frac{180u}{\pi R} \cdot \frac{1}{\cos\left(\phi\cdot\frac{2\pi}{360}\right)}$$
+$$\frac{d\phi}{dt}=\frac{180 v}{\pi R}$$
+
+where $u$ and $v$ denote the radial speeds and $\phi$ the current latitude position.
 
 <p>&nbsp;</p>
 
@@ -97,9 +94,9 @@ Specifies the offset which is applied to particles (moves the domain accordingly
 [![Generic badge](https://img.shields.io/badge/Default-1-yellow)](Default:1)
 
 Determines in which steps particle positions should be saved.
-* 0 $`\Rightarrow`$ Save only last
-* 1 $`\Rightarrow`$ Save all
-* 2 $`\Rightarrow`$ Save every second
+* 0 $\Rightarrow$ Save only last
+* 1 $\Rightarrow$ Save all
+* 2 $\Rightarrow$ Save every second
 * etc.
 
 <p>&nbsp;</p>
@@ -110,9 +107,7 @@ Determines in which steps particle positions should be saved.
 
 If set to true, all windfield data is multiplied by -1. Resulting in reversed computation. 
 
-```math
-p(t) + \Delta t * v(p(t)) \rightarrow p(t) + \Delta t * v(p(t))
-```
+$$p(t) + \Delta t * v(p(t)) \rightarrow p(t) + \Delta t * v(p(t))$$
 
 <p>&nbsp;</p>
 
@@ -184,11 +179,11 @@ Note, that the dimension must match the provided windfield data and that some id
 
 <p>&nbsp;</p>
 
-### `AdditionalCompute : list` ($`\geq`$ 1.1.0)
+### `AdditionalCompute : list` ($\geq$ 1.1.0)
 ---
 [![Generic badge](https://img.shields.io/badge/Default-[]-yellow)]([])
 
-If set, the algorithim will compute interpreted values for the given expressions (up to 2 (4 in $`\geq`$ 1.2.0)). 
+If set, the algorithim will compute interpreted values for the given expressions (up to 2 (4 in $\geq$ 1.2.0)). 
 Available operations: `+`, `*`, `/` and `-`.
 The parser should handle dot operations before stroke, but as there are currently not that much test cases usage of `()`
 is encouraged to avoid this at all.
@@ -201,9 +196,9 @@ The following gives a reference for build in tokens:
 
 `z` - Particles z-position.
 
-`cv` - Individual curvature, requires `IndividualAndTotalCurvature` (`c` $`\leq`$ 1.2.0)
+`cv` - Individual curvature, requires `IndividualAndTotalCurvature` (`c` $\leq$ 1.2.0)
 
-($`\geq`$ 1.2.0)
+($\geq$ 1.2.0)
 `sqrt(..)`, `exp(..)`, `ln(..)`, `sin(..)`, `cos(..)`, `tan(..)`, `asin(..)`, `acos(..)`, `atan(..)` and `atan2(.., ..)`
 
 The following variable identifier names are not allowed (and will result in unexpected behaviour):
@@ -222,7 +217,7 @@ Note that some identifiers are not allowed (see: AdditionalCompute for more info
 
 <p>&nbsp;</p>
 
-### `UpLiftMode : pygranite.UpLiftMode` ($`\geq`$ 1.1.0)
+### `UpLiftMode : pygranite.UpLiftMode` ($\geq$ 1.1.0)
 
 [![Generic badge](https://img.shields.io/badge/Default-[]-yellow)](pygranite.UpLiftMode.Off)
 
