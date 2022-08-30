@@ -71,7 +71,7 @@ Should return a list of either two or three (depending on space) windfields in o
 
 <p>&nbsp;</p>
 
-### `uplift(time)` ($`\geq`$ 1.1.0)
+### `uplift(time)` ($\geq$ 1.1.0)
 
 > `PARAMETER`
 
