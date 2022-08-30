@@ -17,14 +17,11 @@ No curvature is computed at all.
 TotalCurvature is computed in the standard fashion using the second derivative.
 
 Each individual curvature value is given by:
-```math
-\kappa(t) = \frac{\mid r'(t) \times r''(t) \mid}{\mid r'(t) \mid^3}
-```
+$$\kappa(t) = \frac{\mid r'(t) \times r''(t) \mid}{\mid r'(t) \mid^3}$$
+
 Leading to the following summation:
-```math 
-\kappa_{total} = \sum_{t \in T} \kappa(t) \cdot 0.5 \cdot \left( \mid p(t) - p(t - \Delta t) \mid + \mid p(t + \Delta t) - p(t) \mid \right) \approx \int \kappa(s) \text{d} s
-```
-where $`T := \{ \Delta t, 2 \cdot \Delta t, \ldots, (n - 2) \cdot \Delta t \}`$ and $`n`$ denoting the number of trajectory points.
+$$\kappa_{total} = \sum_{t \in T} \frac{\kappa(t) \cdot \left( \mid p(t) - p(t - \Delta t) \mid + \mid p(t + \Delta t) - p(t) \mid \right)}{2} \approx \int \kappa(s) \text{d} s$$
+where $T := \{ \Delta t, 2 \cdot \Delta t, \ldots, (n - 2) \cdot \Delta t \}$ and $n$ denoting the number of trajectory points.
 
 <p>&nbsp;</p>
 
@@ -34,9 +31,7 @@ where $`T := \{ \Delta t, 2 \cdot \Delta t, \ldots, (n - 2) \cdot \Delta t \}`$ 
 Total curvature is computed using the angle and method.
 
 The total curvature is approximated using the angle between two consecutive trajectory points:
-```math
-\kappa_{total} \approx \sum_{t \in T} \angle (p(t) - p(t - \Delta t)) (p(t + \Delta t) - p(t)) 
-```
+$$\kappa_{total} \approx \sum_{t \in T} \angle (p(t) - p(t - \Delta t)) (p(t + \Delta t) - p(t)) $$
 
 This version is in theory faster than the other one.
 
