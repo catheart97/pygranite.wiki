@@ -8,10 +8,9 @@
 --- 
 Uses a simple euler forward or backward integrator for trajectory integration.
 
-```math 
-p(t + \Delta t) = p(t) + \Delta t \cdot v(p(t))
-```
-where $`v(p(t))`$ is the interpolated value of the windfield.
+$$p(t + \Delta t) = p(t) + \Delta t \cdot v(p(t))$$
+
+where $v(p(t))$ is the interpolated value of the windfield.
 
 <p>&nbsp;</p>
 
