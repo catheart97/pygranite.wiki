@@ -1,18 +1,23 @@
-> enumeration 
+<p align="right">
+<img src="https://img.shields.io/badge/-enumeration-magenta?style=for-the-badge&logoColor=white" />
+</p>
 
 <p>&nbsp;</p>
 
-## Members
-
-### `Off`
---- 
+```python
+pygranite.CurvatureMode.Off
+```
 No curvature is computed at all.
 
 <p>&nbsp;</p>
 
-### `TotalCurvature`
---- 
-[![Generic badge](https://img.shields.io/badge/3D-only-brightgreen)](3D) 
+<p align="right">
+<img src="https://img.shields.io/badge/-3D_only-yellow?style=for-the-badge&logoColor=white" />
+</p>
+
+```python
+pygranite.CurvatureMode.TotalCurvature
+```
 
 TotalCurvature is computed in the standard fashion using the second derivative.
 
@@ -25,8 +30,13 @@ where $T := \{ \Delta t, 2 \cdot \Delta t, \ldots, (n - 2) \cdot \Delta t \}$ an
 
 <p>&nbsp;</p>
 
-### `FastTotalCurvature`
---- 
+<p align="right">
+<img src="https://img.shields.io/badge/-3D_only-yellow?style=for-the-badge&logoColor=white" />
+</p>
+
+```python
+pygranite.CurvatureMode.FastTotalCurvature
+```
 
 Total curvature is computed using the angle and method.
 
@@ -37,8 +47,12 @@ This version is in theory faster than the other one.
 
 <p>&nbsp;</p>
 
-### `IndividualAndTotalCurvature`
---- 
-[![Generic badge](https://img.shields.io/badge/3D-only-brightgreen)](3D) 
+<p align="right">
+<img src="https://img.shields.io/badge/-3D_only-yellow?style=for-the-badge&logoColor=white" />
+</p>
+
+```python
+pygranite.CurvatureMode.IndividualAndTotalCurvature
+```
 
 Total curvature and curvature values for each trajectory point are computed. (See `TotalCurvature` for an explaination of the math)

@@ -1,4 +1,8 @@
-> interface
+<p align="right">
+<img src="https://img.shields.io/badge/-interface-beige?style=for-the-badge&logoColor=white" />
+<img src="https://img.shields.io/badge/-deprecated-red?style=for-the-badge&logoColor=white" />
+<img src="https://img.shields.io/badge/-removed_in_1.5.0-blue?style=for-the-badge&logoColor=white" />
+</p>
 
 Interface used to provide new windfield data during simulation runs.
 
@@ -36,45 +40,50 @@ class netCDFLoader(pygranite.WindfieldLoader):
 
 <p>&nbsp;</p>
 
-## Constructors
+<p align="right">
+<img src="https://img.shields.io/badge/-constructor-black?style=for-the-badge&logoColor=white" />
+</p>
 
-### `__init__()`
----
-> `PARAMETER`
-
-> `RETURN` Object instance.
+```python
+__init__() -> WindfieldLoader
+```
 
 Constructor for inheritance.
 
 <p>&nbsp;</p>
 
-## Methods
+<p align="right">
+<img src="https://img.shields.io/badge/-method-green?style=for-the-badge&logoColor=white" />
+</p>
 
-### `hasNext()`
----
-
-> `PARAMETER`
-
-> `RETURN`  bool
+```python
+hasNext() -> bool
+```
 
 If this function returns true, it is assumed that the next call of `next()` will supply a valid windfield.
 
 <p>&nbsp;</p>
 
-### `next()`
+<p align="right">
+<img src="https://img.shields.io/badge/-method-green?style=for-the-badge&logoColor=white" />
+</p>
 
-> `PARAMETER`
-
-> `RETURN`  list
+```python
+next() -> bool
+```
 
 Should return a list of either two or three (depending on space) windfields in order (x, y, [z]).
 
 <p>&nbsp;</p>
 
-### `uplift(time)` ($\geq$ 1.1.0)
+<p align="right">
+<img src="https://img.shields.io/badge/-method-green?style=for-the-badge&logoColor=white" />
+</p>
 
-> `PARAMETER`
-
-> `RETURN` numpy.array(dtype=float)
+```python
+upLift(
+    time : float # timestep
+) -> numpy.ndarray(dtype=float)
+```
 
 When using a different UpLiftMode than Off, this has to provide an array with the number of particles in your simulation fitting the space dimension.

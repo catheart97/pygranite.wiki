@@ -14,6 +14,9 @@
 * [AbortReason](AbortReason)
 * [AbortMode](AbortMode)
 * [UpLiftMode](UpLiftMode)
+* [WindfieldMode](WindfieldMode)
+* [ConstantsMode](ConstantsMode)
+* [AdditionalVolumeMode](AdditionalVolumeMode)
 
 <h4>Classes</h4>
 
@@ -25,6 +28,7 @@
 
 <h4>Interfaces</h4>
 
+* [DataLoader](DataLoader)
 * [WindfieldLoader](WindfieldLoader)
 * [ComputeLoader](ComputeLoader)
 

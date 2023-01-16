@@ -1,24 +1,26 @@
-> enumeration
+<p align="right">
+<img src="https://img.shields.io/badge/-enumeration-magenta?style=for-the-badge&logoColor=white" />
+</p>
 
 <p>&nbsp;</p>
 
-## Members
-
-### `Off`
---- 
+```python
+pygranite.UpLiftMode.Off
+```
 Do not use additional aerodynamic lift.
 
 <p>&nbsp;</p>
 
-### `Constant`
----
-Use constant aerodynamic lift. **NOTE** WindfieldLoader hast to provide this once using the uplift() method.
+```python
+pygranite.UpLiftMode.Constant
+```
+Use constant aerodynamic lift. 
 
 <p>&nbsp;</p>
 
-### `Dynamic`
----
-Use dynamic aerodynamic lift. **NOTE** WindfieldLoader hast to provide this for each timestep using the uplift() method.
-Dynamic usage might decrease performance a lot, as it necessarily synces the data loading process.
+```python
+pygranite.UpLiftMode.Dynamic
+```
+Use dynamic aerodynamic lift. (Interpolated in time)
 
 <p>&nbsp;</p>

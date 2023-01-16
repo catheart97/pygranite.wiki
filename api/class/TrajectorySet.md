@@ -1,136 +1,155 @@
-> class
-
-## Constructors
-
-### `__init__(...)`
----
-> `PARAMETER`
-
-|name       | type                          | description                                                       |
-|-----------|-------------------------------|-------------------------------------------------------------------|
-|positions  | numpy.array(dtype=float)      | The initial points for the simulation                             |
+<p align="right">
+<img src="https://img.shields.io/badge/-CLASS-black?style=for-the-badge&logoColor=white" />
+</p>
 
 
-> `RETURN` Object instance.
+<p align="right">
+<img src="https://img.shields.io/badge/-constructor-black?style=for-the-badge&logoColor=white" />
+</p>
 
-Create a new object. 
+```python
+__init__(
+    positions : numpy.ndarray(dtype=float) # The initial points for a simulation
+) -> pygranite.TrajectorySet
+```
 
 <p>&nbsp;</p>
 
-## Methods
+<p align="right">
+<img src="https://img.shields.io/badge/-method-green?style=for-the-badge&logoColor=white" />
+</p>
 
-### `trajectory(...)`
----
+```python
+trajectory(
+    id : int # Trajectory ID
+) -> numpy.ndarray(dtype=float) 
+```
 
-> `PARAMETER`
-
-|name       | type                          | description                                                       |
-|-----------|-------------------------------|-------------------------------------------------------------------|
-|id         | int                           | Trajectory id.                                                    |
-
-> `RETURN`  numpy.array(dtype=float) containing the trajectory for the provided id.
-
-Returns the internally stored trajectory (as an array of points) for the specified id, corresponding to the start point with this index.
+Returns the internally stored trajectory (as an array of points) for the specified id.
 
 <p>&nbsp;</p>
 
-### `trajectories()`
----
+<p align="right">
+<img src="https://img.shields.io/badge/-method-green?style=for-the-badge&logoColor=white" />
+</p>
 
-> `PARAMETER`
-
-> `RETURN`  numpy.array(dtype=float) containing all trajectories stored in the dataset.
+```python 
+trajectories() -> numpy.ndarray(dtype=float)
+```
 
 Returns all internally stored trajectories.
 
 <p>&nbsp;</p>
 
-### `cloud()`
----
+<p align="right">
+<img src="https://img.shields.io/badge/-method-green?style=for-the-badge&logoColor=white" />
+</p>
 
-> `PARAMETER`
-
-> `RETURN`  numpy.array(dtype=float) containing all points in the dataset.
+```python
+cloud() -> numpy.ndarray(dtype=float)
+```
 
 Returns all trajectory points in shape of a point cloud.
 
 <p>&nbsp;</p>
 
-### `totalCurvatures()`
----
+<p align="right">
+<img src="https://img.shields.io/badge/-method-green?style=for-the-badge&logoColor=white" />
+</p>
 
-> `PARAMETER`
+```python
+totalCurvatures() -> numpy.ndarray(dtype=float)
+```
 
-> `RETURN`  numpy.array(dtype=float) containing the computed curvature values if computed, throws exception if none available.
-
-<p>&nbsp;</p>
-
-### `individualLengths()`
----
-
-> `PARAMETER`
-
-> `RETURN`  numpy.array(dtype=float) containing the lengths of all trajectories in this dataset, if computed (requires `AbortMode` to be either `Length`or `FitLength`)
+Returns array containing the computed curvature values if computed, throws exception if none available.
 
 <p>&nbsp;</p>
 
-### `curvatures()`
----
 
-> `PARAMETER`
+<p align="right">
+<img src="https://img.shields.io/badge/-method-green?style=for-the-badge&logoColor=white" />
+</p>
 
-> `RETURN`  numpy.array(dtype=float) containing the individual curvature values for all points (except first and last timestep), if requested.
 
-<p>&nbsp;</p>
+```python
+individualLengths() -> numpy.ndarray(dtype=float)
+```
 
-### `volumeInfo(...)`
----
-
-> `PARAMETER`
-
-|name       | type                          | description                                                       |
-|-----------|-------------------------------|-------------------------------------------------------------------|
-|id         | string                        | Volume id.                                                        |
-
-> `RETURN`  numpy.array(dtype=float) containing the interpolated volume values for each trajectory point (except first timestamp), if requested.
+Returns an array containing the lengths of all trajectories in this dataset, if computed (requires `AbortMode` to be either `Length`or `FitLength`)
 
 <p>&nbsp;</p>
 
-### `computeInfo(...)`
----
+<p align="right">
+<img src="https://img.shields.io/badge/-method-green?style=for-the-badge&logoColor=white" />
+</p>
 
-> `PARAMETER`
+```python
+curvatures() -> numpy.ndarray(dtype=float)
+```
 
-|name       | type                          | description                                                       |
-|-----------|-------------------------------|-------------------------------------------------------------------|
-|id         | int                           | Compute id.                                                       |
-
-> `RETURN`  numpy.array(dtype=float) containing the computed values for each trajectory point (except first timestamp), if requested.
-
-<p>&nbsp;</p>
-
-### `abortReasons()`
----
-
-> `PARAMETER`
-
-> `RETURN`  A list of `AbortReason` corresponding to each particle id, giving the reason why the computation stopped.
+Returns an array containing the individual curvature values for all points (**except** first and last timestep), if requested.
 
 <p>&nbsp;</p>
 
-### `lengthTrajectories()`
----
+<p align="right">
+<img src="https://img.shields.io/badge/-method-green?style=for-the-badge&logoColor=white" />
+</p>
 
-> `PARAMETER`
+```python
+volumeInfo(
+    key : str # volume identifier
+) -> numpy.ndarray(dtype=float)
+```
 
-> `RETURN`  int The number of trajectory points each trajectory contains.
+Returns an array containing the interpolated volume values for each trajectory point (except first timestamp), if requested.
 
 <p>&nbsp;</p>
 
-### `numberTrajectories()`
----
+<p align="right">
+<img src="https://img.shields.io/badge/-method-green?style=for-the-badge&logoColor=white" />
+</p>
 
-> `PARAMETER`
+```python
+computeInfo(
+    id : int # Compute index.
+) -> numpy.ndarray(dtype=float)
+```
 
-> `RETURN`  int The number of trajectories in this dataset.
+Returns an array containing the computed values for each trajectory point (except first timestamp), if requested.
+
+<p>&nbsp;</p>
+
+<p align="right">
+<img src="https://img.shields.io/badge/-method-green?style=for-the-badge&logoColor=white" />
+</p>
+
+```python
+abortReasons() -> numpy.ndarray(dtype=float)
+```
+
+A list of `AbortReason` corresponding to each particle id, giving the reason why the computation stopped.
+
+<p>&nbsp;</p>
+
+<p align="right">
+<img src="https://img.shields.io/badge/-method-green?style=for-the-badge&logoColor=white" />
+</p>
+
+```python
+lengthTrajectories() -> int
+```
+
+The number of trajectory points each trajectory contains.
+
+<p>&nbsp;</p>
+
+<p align="right">
+<img src="https://img.shields.io/badge/-method-green?style=for-the-badge&logoColor=white" />
+</p>
+
+```python
+numberTrajectories() -> int
+```
+
+The number of trajectories in this dataset.
 

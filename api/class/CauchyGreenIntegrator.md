@@ -1,4 +1,8 @@
-> class
+<p align="right">
+<img src="https://img.shields.io/badge/-CLASS-black?style=for-the-badge&logoColor=white" />
+<img src="https://img.shields.io/badge/-deprecated-red?style=for-the-badge&logoColor=white" />
+<img src="https://img.shields.io/badge/-removed_in_1.5.0-blue?style=for-the-badge&logoColor=white" />
+</p>
 
 This class provides a way to compute the Cauchy Green Tensor directly on the GPU.
 
@@ -6,32 +10,26 @@ This class provides a way to compute the Cauchy Green Tensor directly on the GPU
 
 <p>&nbsp;</p>
 
-## Constructors
+<p align="right">
+<img src="https://img.shields.io/badge/-constructor-black?style=for-the-badge&logoColor=white" />
+</p>
 
-### `__init__(...)`
----
-> `PARAMETER`
-
-|name       | type                           | description                                                       |
-|-----------|--------------------------------|-------------------------------------------------------------------|
-|settings   | pygranite.IntegratorSettings   | IntegratorSettings object instance                                |
-|loader     | pygranite.WindfieldLoader      | User implemented version of `WindfieldLoader` supplying the data. |
-|cgprops    | pygranite.CauchyGreenProperties| Configuration for the Cauchy-Green tensor computation.            |
-
-> `RETURN` Object instance.
-
-Create a new object. 
-
+```python
+__init__(
+    settings : pygranite.IntegratorSettings,    # IntegratorSettings object instance
+    loader   : pygranite.WindfieldLoader,       # User implemented 'WindfieldLoader' supplying data
+    cgprops  : pygranite.CauchyGreenProperties  # Configuration instance for the Cauchy-Green Tensor Computation
+) -> CauchyGreenIntegrator
+```
 <p>&nbsp;</p>
 
-## Methods
+<p align="right">
+<img src="https://img.shields.io/badge/-method-green?style=for-the-badge&logoColor=white" />
+</p>
 
-### `compute()`
----
-
-> `PARAMETER`
-
-> `RETURN`  numpy.array(dtype=float) containing the computed tensors for the specified grid.
+```python
+compute() -> numpy.ndarray(dtype=float)
+```
 
 For a given grid point $z_0$ and offset values $\Delta\lambda$ and $\Delta\phi$ the Cauchy-Green tensor is computes as follows:
 
@@ -54,3 +52,4 @@ $$ \left(\begin{matrix} \frac{1}{\cos(\phi_0)}& 0\\
 0 & 1 \end{matrix} \right)$$
 
 These matrix multiplication was further simplified to reduce floating point operations.
+

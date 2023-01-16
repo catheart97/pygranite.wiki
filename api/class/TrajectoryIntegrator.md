@@ -1,30 +1,30 @@
-> class
+<p align="right">
+<img src="https://img.shields.io/badge/-CLASS-black?style=for-the-badge&logoColor=white" />
+</p>
 
-## Constructors
+Class that manages the integration process.
 
-### `__init__(...)`
----
-> `PARAMETER`
+<p align="right">
+<img src="https://img.shields.io/badge/-constructor-black?style=for-the-badge&logoColor=white" />
+</p>
 
-|name       | type                          | description                                                       |
-|-----------|-------------------------------|-------------------------------------------------------------------|
-|settings   | pygranite.IntegratorSettings  | IntegratorSettings object instance                                |
-|loader     | pygranite.WindfieldLoader     | User implemented version of `WindfieldLoader` supplying the data. |
-|set        | pygranite.TrajectorySet       | TrajectorySet instance containing initial particle positions.     |
-
-> `RETURN` Object instance.
-
-Create a new object. 
+```python
+__init__(
+    settings : pygranite.IntegratorSettings, # IntegratorSettings instance
+    loader : pygranite.DataLoader, # User implemented 'DataLoader'
+    set : pygranite.TrajectorySet # TrajectorySet instance containing initial particle positions.
+) -> pygranite.TrajectoryIntegrator
+```
 
 <p>&nbsp;</p>
 
-## Methods
+<p align="right">
+<img src="https://img.shields.io/badge/-method-green?style=for-the-badge&logoColor=white" />
+</p>
 
-### `compute()`
----
+```python
+compute() -> pygranite.TrajectorySet
+```
 
-> `PARAMETER`
+Runs the simulation on the GPU. Returns a `TrajectorySet` instance with all computed data.
 
-> `RETURN`  TrajectorySet instance with the simulated particles and (if configured) additional simulation data.
-
-Runs the simulation on the GPU. 
