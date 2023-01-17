@@ -20,14 +20,14 @@ if __name__ == "__main__":
     settings = pg.IntegratorSettings()
     settings.Space = pg.Space3D
     settings.MinimumAliveParticles = 16
-    settings.InterpolateWindfields = False
-    settings.Integrator = pg.ClassicRungeKutta
+    settings.WindfieldMode = pg.WindfieldMode.Dynamic
+    settings.Integrator = pg.Integrator.ClassicRungeKutta
     settings.DeltaT = 1
     settings.WindfieldTimeDistance = 60
     settings.MaximumSimulationTime = 1000
     settings.GridScale = [25, 25, 25]
     settings.SaveInterval = 1
-    settings.CurvatureMode = pg.IndividualAndTotalCurvature
+    settings.CurvatureMode = pg.CurvatureMode.IndividualAndTotalCurvature
 
     # load heightmap
     hm = heightmap(root + "/../data/pyr_1000.csv")

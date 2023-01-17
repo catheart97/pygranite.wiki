@@ -18,19 +18,28 @@ from netCDF4 import Dataset
 ```
 The first line specifies this as a python script (under UNIX systems it allows the script to be run like a program). Further we add the imports for `vedo` (the visualization library), `numpy`, `os` and `pygranite`. We do as well import the `Dataset` class from the `netcdf` library to allow us to fetch our data from `*.netcdf` files.
 
-### writing the windfield loader
+### writing the data loader
 
-Our first goal is to implement our instance of a WindfieldLoader, which has a barebone structure like this:
+Our first goal is to implement our instance of a DataLoader, which has a barebone structure like this:
  
 ```python
-class netCDFLoader(pygranite.WindfieldLoader):
+class netCDFLoader(pygranite.DataLoader):
     def __init__(self):
-        pygranite.WindfieldLoader.__init__(self)  # do not use super()
+        pygranite.DataLoader.__init__(self)  # do not use super()
 
-    def hasNext(self):  # interface method
+    def step(self):  # interface method
         pass
 
-    def next(self):  # interface method
+    def windfield(self):  # interface method
+        pass
+
+    def uplift(self):  # interface method
+        pass
+
+    def additionalVolumes(self):  # interface method
+        pass
+
+    def constants(self):  # interface method
         pass
 ```
 
@@ -39,47 +48,51 @@ The reason this has to be done is that it is usually impossible to store an enti
 We want to store a list of the filenames to the dataset, so we adjust our _constructor_ to take an additional argument `files`, which will be a python list containing the filenames. We also add an additional member `_index` which will store the index to the next dataset, which is needed next (Note that the underscore indicates (by convention) that the variable is private).
 
 ```python
-class netCDFLoader(pygranite.WindfieldLoader):
+class netCDFLoader(pygranite.DataLoader):
     def __init__(self, files):
-        pygranite.WindfieldLoader.__init__(self)  # do not use super()
+        pygranite.DataLoader.__init__(self)  # do not use super()
         self._files = files[:]  # copy
         self._index = 0
 
-    def hasNext(self):  # interface method
+    def step(self):  # interface method
         pass
 
-    def next(self):  # interface method
+    def windfield(self):  # interface method
+        pass
+
+    def uplift(self):  # interface method
+        pass
+
+    def additionalVolumes(self):  # interface method
+        pass
+
+    def constants(self):  # interface method
         pass
 ```
 
-The first method `hasNext` will be called by the algorithm to check if another dataset is available (if it returns `False` the execution will be stopped (only with interpolated fields)). In our case this should simply be the case if our `_index` is less than the available windfields.
+The first method `step` will be called by the algorithm request an increment to our internal structure (if it returns `False` the execution will be stopped). In our case this should simply be the case if our `_index` is less than the available windfields.
 
 ```python
-    def hasNext(self):  # interface method
-        return self._index < len(self._files)
+    def step(self):  # interface method
+        if self._index < len(self._files):
+            self._index = (self._index + 1)
+            return True
+        return False
 ```
 
-The second method is a little bit more complex. First we have to get our next file, load the dataset using the `netCDF4` library an than we have to return the data as numpy arrays.
+The second method `windfield` is a little bit more complex. First we have to get our next file, load the dataset using the `netCDF4` library an than we have to return the data as numpy arrays.
 First we get our file by writing additional methods `nextFile` and `increment`.
 
 ```python
-    def increment(self):
-        self._index = (self._index + 1) # % len(self._files) # if we want to loop
-
-    def nextFile(self):
+    def windfield(self):  # interface method
         fn = self._files[self._index]
-        self.increment()
-        return fn
-
-    def next(self):  # interface method
-        fn = self.nextFile()
 ```
 
 Now that we have the filename we load the `netCDF4.Dataset` and extract the required information. 
 
 ```python
-    def next(self):  # interface method
-        fn = self.nextFile()
+    def windfield(self):  # interface method
+        fn = self._files[self._index]
         ds = Dataset(fn, 'r')
         u = ds.variables['u'][:][0] # depends on the files
         v = ds.variables['v'][:][0] # depends on the files
@@ -89,8 +102,8 @@ Now that we have the filename we load the `netCDF4.Dataset` and extract the requ
 And finally return the value of these in form of a list:
 
 ```python
-    def next(self):  # interface method
-        fn = self.nextFile()
+    def windfield(self):  # interface method
+        fn = self._files[self._index]
 
         ds = Dataset(fn, 'r')
         u = ds.variables['u'][:][0]
@@ -106,33 +119,29 @@ If we are in a 2-dimensional case we simply return a two-dimensional list.
 The final loader should look something like this (with an additional `reset`-method):
 
 ```python
-class netCDFLoader(pygranite.WindfieldLoader):
+class netCDFLoader(pygranite.DataLoader):
     def __init__(self, files):
-        pygranite.WindfieldLoader.__init__(self)  # do not use super()
+        pygranite.DataLoader.__init__(self)  # do not use super()
         self._files = files
         self.reset()
 
-    def increment(self):
-        self._index = (self._index + amount) # % len(self._files)
-
-    def nextFile(self):
-        fn = self._files[self._index]
-        self.increment()
-        return fn
+    def step(self):  # interface method
+        if self._index < len(self._files):
+            self._index = (self._index + 1)
+            return True
+        return False
 
     def reset(self):
         self._index = 0
 
-    def hasNext(self):  # interface method
-        return self._index < len(self._files)
-
-    def next(self):  # interface method
-        fn = self.nextFile()
+    def windfield(self):  # interface method
+        fn = self._files[self._index]
 
         ds = Dataset(fn, 'r')
         u = ds.variables['u'][:][0]
         v = ds.variables['v'][:][0]
         w = ds.variables['w'][:][0]
+        
         return [u, v, w]
 ```
 
@@ -142,7 +151,7 @@ Now we are ready to continue with our main program.
 
 ### implementing the simulation
 
-With the WindfieldLoader done, the hardest part is done. We start our main script by adding the files location as a variable (to eliminate calls from different directories messing up our relative pathing).
+With the DataLoader done, the hardest part is done. We start our main script by adding the files location as a variable (to eliminate calls from different directories messing up our relative pathing).
 
 ```python
 if __name__ == "__main__":
@@ -163,10 +172,10 @@ We then configure our simulation accordingly:
 ```python
     # simulation properties
     settings = pygranite.IntegratorSettings()
-    settings.Space = pygranite.Space3D
+    settings.Space = pygranite.Space.Space3D
     settings.MinimumAliveParticles = 16
-    settings.InterpolateWindfields = True
-    settings.Integrator = pygranite.ClassicRungeKutta
+    settings.WindfieldMode = pygranite.WindfieldMode.Dynamic
+    settings.Integrator = pygranite.Integrator.ClassicRungeKutta
     settings.DeltaT = 1 
     settings.WindfieldTimeDistance = 60
     settings.MaximumSimulationTime = 1000
@@ -234,34 +243,29 @@ import pygranite
 from netCDF4 import Dataset
 
 
-class netCDFLoader(pygranite.WindfieldLoader):
+class netCDFLoader(pygranite.DataLoader):
     def __init__(self, files):
-        pygranite.WindfieldLoader.__init__(self)  # do not use super()
+        pygranite.DataLoader.__init__(self)  # do not use super()
         self._files = files
         self.reset()
 
-    def increment(self):
-        self._index = (self._index + 1) # % len(self._files)
-
-    def nextFile(self):
-        fn = self._files[self._index]
-        self.increment()
-        return fn
+    def step(self):  # interface method
+        if self._index < len(self._files):
+            self._index = (self._index + 1)
+            return True
+        return False
 
     def reset(self):
         self._index = 0
 
-    def hasNext(self):  # interface method
-        return self._index < len(self._files)
-
-    def next(self):  # interface method
-        fn = self.nextFile()
+    def windfield(self):  # interface method
+        fn = self._files[self._index]
 
         ds = Dataset(fn, 'r')
         u = ds.variables['u'][:][0]
         v = ds.variables['v'][:][0]
         w = ds.variables['w'][:][0]
-
+        
         return [u, v, w]
 
 
@@ -276,10 +280,10 @@ if __name__ == "__main__":
 
     # simulation properties
     settings = pygranite.IntegratorSettings()
-    settings.Space = pygranite.Space3D
+    settings.Space = pygranite.Space.Space3D
     settings.MinimumAliveParticles = 0
-    settings.InterpolateWindfields = True
-    settings.Integrator = pygranite.ClassicRungeKutta
+    settings.WindfieldMode = pygranite.WindfieldMode.Dynamic
+    settings.Integrator = pygranite.Integrator.ClassicRungeKutta
     settings.DeltaT = 1 
     settings.WindfieldTimeDistance = 60
     settings.MaximumSimulationTime = 1000
@@ -316,8 +320,3 @@ if __name__ == "__main__":
         .cmap("viridis", input_array=numpy.array(colors))
     vedo.show(pts, world)
 ```
-
-<!-- ### What next?
-
-You can find more examples for specific use cases [here](https://gitlab.rlp.net/granite/pygranite/-/tree/main/samples).
-Or you might take a look into the api reference which can be found here in the wiki. -->

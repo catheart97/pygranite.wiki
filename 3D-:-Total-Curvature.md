@@ -22,14 +22,14 @@ if __name__ == "__main__":
     settings = pg.IntegratorSettings()
     settings.Space = pg.Space3D
     settings.MinimumAliveParticles = 16
-    settings.InterpolateWindfields = True
-    settings.Integrator = pg.ClassicRungeKutta
+    settings.WindfieldMode = pg.WindfieldMode.Dynamic
+    settings.Integrator = pg.Integrator.ClassicRungeKutta
     settings.DeltaT = 1
     settings.WindfieldTimeDistance = 60
     settings.MaximumSimulationTime = 1000
     settings.GridScale = [25, 25, 25]
     settings.SaveInterval = 0
-    settings.CurvatureMode = pg.TotalCurvature
+    settings.CurvatureMode = pg.CurvatureMode.TotalCurvature
 
     # load heightmap
     hm = heightmap(root + "pyr_1000.csv")
@@ -52,7 +52,7 @@ if __name__ == "__main__":
             directory + f"{i}.nc" for i in range(len(os.listdir(directory)))
         ])
         loader.PrintProgress = False
-        settings.CurvatureMode = pg.FastTotalCurvature
+        settings.CurvatureMode = pg.CurvatureMode.FastTotalCurvature
 
         # computation
         integrator = pg.TrajectoryIntegrator(
@@ -69,7 +69,7 @@ if __name__ == "__main__":
             directory + f"{i}.nc" for i in range(len(os.listdir(directory)))
         ])
         loader.PrintProgress = False
-        settings.CurvatureMode = pg.TotalCurvature
+        settings.CurvatureMode = pg.CurvatureMode.TotalCurvature
 
         # computation
         integrator = pg.TrajectoryIntegrator(

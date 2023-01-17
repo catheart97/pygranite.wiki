@@ -34,9 +34,9 @@ class Timer:
             f"Elapsed Time [ {self.name} ] until [ {title} ]: {pf(time.time() - self.t0)} s.")
 
 
-class netCDFLoader3D(pg.WindfieldLoader):
+class netCDFLoader3D(pg.DataLoader):
     def __init__(self, files, u_key='u', v_key='v', w_key='w'):
-        pg.WindfieldLoader.__init__(self)  # do not use super()
+        pg.DataLoader.__init__(self)  # do not use super()
 
         # internal stuff
         self._files = files
@@ -52,17 +52,18 @@ class netCDFLoader3D(pg.WindfieldLoader):
         self._index = (self._index + amount)  # % len(self._files)
 
     def nextFile(self):
-        fn = self._files[self._index]
-        self.increment(self.IncrementAmount)
-        return fn
+        return self._files[self._index]
 
     def reset(self):
         self._index = 0
 
-    def hasNext(self):  # interface method
-        return self._index < len(self._files) and self._index >= 0
+    def step(self):  # interface method
+        if self._index < len(self._files) and self._index >= 0:
+            self.increment(self.IncrementAmount)
+            return True
+        return False
 
-    def next(self):  # interface method
+    def windfield(self):  # interface method
         if self.PrintProgress:
             print(f"Windfield {self._index + 1} / {len(self._files)} loaded.")
 
@@ -108,19 +109,23 @@ class netCDFLoader2D(netCDFLoader3D):
         self._cacheindex = 0
         self._index += 1
 
-    def hasNext(self):
+    def step(self): # interface method
         if self._cacheindex < len(self._u):
+            self._cacheindex += 1
             return True
-        return self._index < len(self._files)
+        if self._index < len(self._files):
+            self._cacheindex = 0
+            self.increment(self.IncrementAmount)
+            return True
+        return False
 
-    def next(self):  # interface method
+    def windfield(self):  # interface method
         if self.PrintProgress:
             print(f"Windfield loaded.")
 
         def from_cache():
             u = self._u[self._cacheindex]
             v = self._v[self._cacheindex]
-            self._cacheindex += 1
             u, v = np.flip(u, 0), np.flip(v, 0)
             return [u, v]
 
@@ -134,15 +139,4 @@ class netCDFLoader2D(netCDFLoader3D):
 
         return from_cache()
 
-
-class ConstantLoader(pg.ComputeLoader):
-    def __init__(self, field):
-        pg.ComputeLoader.__init__(self)
-        self._field = field
-
-    def hasNext(self):
-        return True
-
-    def next(self):
-        return self._field
 ```

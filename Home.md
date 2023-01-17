@@ -3,9 +3,9 @@ Welcome to the wiki pages, which contain documentation for the pygranite library
 ## system requirements
 
 * Windows 10/11 or linux distribution (e.g. ubuntu 20.04.1 LTS)
-* CUDA capable GPU (compute capability >= 6.1)
+* CUDA capable GPU (compute capability $\geq$ 6.1)
 * proprietary nvidia drivers installed (make sure you run an recent version)
-* Python >=3.7
+* Python $\geq$ 3.6
 
 ## build 
 

@@ -14,11 +14,25 @@ from netCDF4 import Dataset
 
 
 class LiftLoader(pgt.netCDFLoader3D):
-    def __init__(self, *args):
+    def __init__(self, vdisp, *args):
         pgt.netCDFLoader3D.__init__(self, *args)
+        self.vdisp = vdisp
 
     def uplift(self):
         return np.array([[0, 0, 1] for _ in range(1024)])
+
+    def constants(self):
+        return {
+            "first": np.array([42 for _ in range(1024)]),
+            "second": np.array([42 for _ in range(1024)]),
+            "third": np.array([42 for _ in range(1024)]),
+            "fourth": np.array([42 for _ in range(1024)])
+        }
+
+    def additionalVolumes(self):
+        return {
+            "vdisp": self.vdisp
+        }
 
 
 if __name__ == "__main__":
@@ -30,7 +44,6 @@ if __name__ == "__main__":
         directory + f"{i}.nc" for i in range(len(os.listdir(directory)))
     ])
     loader.PrintProgress = True
-    constant_loader = pgt.ConstantLoader(np.array([42 for _ in range(1024)]))
 
     # additional volume data
     ds = Dataset(root + "matt_iso_3000_rh3000_u20_stat.nc", 'r')
@@ -47,23 +60,17 @@ if __name__ == "__main__":
     settings = pg.IntegratorSettings()
     settings.Space = pg.Space3D
     settings.MinimumAliveParticles = 0
-    settings.InterpolateWindfields = True
-    settings.Integrator = pg.ClassicRungeKutta
+    settings.WindfieldMode = pg.WindfieldMode.Dynamic
+    settings.Integrator = pg.Integrator.ClassicRungeKutta
     settings.DeltaT = 1
     settings.WindfieldTimeDistance = 60
     settings.MaximumSimulationTime = 1000
     settings.GridScale = [25, 25, 25]
     settings.SaveInterval = 1
     settings.UpLiftMode = pg.UpLiftMode.Constant
-    settings.AdditionalConstants = {
-        "first": constant_loader,
-        "second": constant_loader,
-        "third": constant_loader,
-        "fourth": constant_loader
-    }
-    settings.AdditionalVolumes = {
-        "vdisp": vdisp
-    }
+    settings.AdditionalVolumeMode = pg.AdditionalVolumeMode.Constant
+    settings.ConstantsMode = pg.ConstantsMode.Constant
+
     settings.AdditionalCompute = [
         "first * 2",
         "second * 3",

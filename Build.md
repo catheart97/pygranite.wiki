@@ -7,12 +7,13 @@ macOS is not supported.
 
 **NOTE** That the first import of the application will be slow due to caching.
 
-* CUDA capable GPU (compute capability >= 7.5)
-* CUDA Toolkit 11.2
+* CUDA capable GPU (compute capability $\geq$ 7.5)
+* CUDA Toolkit 12.0
 * At least 16GB RAM
-* Visual Studio 2019
-* Python >=3.6 
+* Visual Studio 2022
+* Python $\geq$ 3.6 
 * cmake >= 3.18
+* ninja in PATH (run in native x64 dev prompt)
 * At least 2-3 hours of your time 
 
 **NOTE** You might have to remove or move the python debugging libraries (which should be in PYTHON_INSTALL_DIR/libs), because pybind11 might not be able to resolve the correct library. 
@@ -20,10 +21,9 @@ macOS is not supported.
 ### Linux 
 
 * CUDA compatible Linux distribution
-* CUDA capable GPU (compute capability >= 7.5)
+* CUDA capable GPU (compute capability $\geq$ 7.5)
 * At least 16GB RAM
-* CUDA Toolkit >=11.2 (Uses C++17 features)
-* CUDA matching GCC toolchain
+* CUDA Toolkit 12.0
 * Python >= 3.6 with pip
 * cmake >= 3.18
 * At least 2-3 hours of your time 
@@ -44,7 +44,7 @@ To do this execute the following commands from the projects root directory.
 ```sh
 mkdir build
 cd build
-cmake .. # WINDOWS: generator should be Visual Studio (which should be default)
+cmake .. # WINDOWS: generator should be Ninja
 ```
 
 if the process completes without any issues, navigate back to the projects root directory (using `cd ..`). 

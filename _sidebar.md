@@ -37,8 +37,7 @@
 * [Changelog](Changelog)
 
 ### Tutorials
-* [Getting Started 2D](Getting-Started-2D)
-* [Getting Started 3D](Getting-Started-3D)
+* [Getting Started](Getting-Started)
 
 ### Examples
 * [pgt.py : pygranite toolkit](pgt.py-%3A-pygranite-toolkit)

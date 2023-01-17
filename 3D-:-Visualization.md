@@ -24,8 +24,8 @@ if __name__ == "__main__":
     settings = pg.IntegratorSettings()
     settings.Space = pg.Space3D
     settings.MinimumAliveParticles = 0
-    settings.InterpolateWindfields = True
-    settings.Integrator = pg.ClassicRungeKutta
+    settings.WindfieldMode = pg.WindfieldMode.Dynamic
+    settings.Integrator = pg.Integrator.ClassicRungeKutta
     settings.DeltaT = 1
     settings.WindfieldTimeDistance = 60
     settings.MaximumSimulationTime = 1000

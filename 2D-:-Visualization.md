@@ -24,8 +24,8 @@ if __name__ == "__main__":
     settings = pg.IntegratorSettings()
     settings.Space = pg.Space2D
     settings.MinimumAliveParticles = 1
-    settings.InterpolateWindfields = True
-    settings.Integrator = pg.ExplicitEuler
+    settings.WindfieldMode = pg.WindfieldMode.Dynamic
+    settings.Integrator = pg.Integrator.ExplicitEuler
     settings.DeltaT = 100
     settings.WindfieldTimeDistance = 3 * 60 * 60
     settings.MaximumSimulationTime = 3 * 60 * 60 * 5 * 8

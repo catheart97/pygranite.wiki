@@ -32,14 +32,14 @@ if __name__ == "__main__":
     settings = pg.IntegratorSettings()
     settings.Space = pg.Space3D
     settings.MinimumAliveParticles = 1
-    settings.InterpolateWindfields = False
-    settings.Integrator = pg.ClassicRungeKutta
+    settings.WindfieldMode = pg.WindfieldMode.Dynamic
+    settings.Integrator = pg.Integrator.ClassicRungeKutta
     settings.DeltaT = 1
     settings.WindfieldTimeDistance = 1
     settings.MaximumSimulationTime = 16000
     settings.GridScale = [25, 25, 25]
     settings.SaveInterval = 4
-    settings.UpLiftMode = pg.UpLiftMode.Dynamic
+    settings.UpLiftMode = pg.UpLiftMode.Constant
     settings.AbortMode = pg.AbortMode.Length
     settings.MaximumLength = 500
 

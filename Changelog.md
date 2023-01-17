@@ -1,3 +1,11 @@
+### Version 1.5.0
+
+> **Warning**
+> Major API Change
+
+* WindfieldLoader and ComputeLoader have been replaced by the new DataLoader
+* It is now possible to interpolate AdditionalVolumes, Uplift and Compute *Constants* over time
+
 ### Version 1.4.2 (Open Source Release)
 
 * Fixed bug in AdditionalCompute that led the wrong values for u, v, w be returned when using sphere coordinates.
