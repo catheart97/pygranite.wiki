@@ -107,7 +107,7 @@ The integration delta used.
 </p>
 
 ```python 
-WindfieldTimeDistance : float = 60.0
+DataTimeDistance : float = 60.0
 ```
 
 The time distance between consecutive windfields. Only relevant when `pygranite.WindfieldMode` is set to `pygranite.WindfieldMode.Dynamic`. 

@@ -23,7 +23,7 @@ if __name__ == "__main__":
     settings.WindfieldMode = pg.WindfieldMode.Dynamic
     settings.Integrator = pg.Integrator.ClassicRungeKutta
     settings.DeltaT = 1
-    settings.WindfieldTimeDistance = 60
+    settings.DataTimeDistance = 60
     settings.MaximumSimulationTime = 1000
     settings.GridScale = [25, 25, 25]
     settings.SaveInterval = 1

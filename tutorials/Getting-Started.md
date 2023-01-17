@@ -177,7 +177,7 @@ We then configure our simulation accordingly:
     settings.WindfieldMode = pygranite.WindfieldMode.Dynamic
     settings.Integrator = pygranite.Integrator.ClassicRungeKutta
     settings.DeltaT = 1 
-    settings.WindfieldTimeDistance = 60
+    settings.DataTimeDistance = 60
     settings.MaximumSimulationTime = 1000
     settings.GridScale = [25, 25, 25]
     settings.SaveInterval = 1
@@ -285,7 +285,7 @@ if __name__ == "__main__":
     settings.WindfieldMode = pygranite.WindfieldMode.Dynamic
     settings.Integrator = pygranite.Integrator.ClassicRungeKutta
     settings.DeltaT = 1 
-    settings.WindfieldTimeDistance = 60
+    settings.DataTimeDistance = 60
     settings.MaximumSimulationTime = 1000
     settings.GridScale = [25, 25, 25]
     settings.SaveInterval = 1

@@ -27,7 +27,7 @@ if __name__ == "__main__":
     settings.WindfieldMode = pg.WindfieldMode.Dynamic
     settings.Integrator = pg.Integrator.ExplicitEuler
     settings.DeltaT = 100
-    settings.WindfieldTimeDistance = 3 * 60 * 60
+    settings.DataTimeDistance = 3 * 60 * 60
     settings.MaximumSimulationTime = 3 * 60 * 60 * 5 * 8
     settings.GridScale = [loader.ScaleU, loader.ScaleV]
     settings.Offset = [loader.OffsetU, loader.OffsetV]
