@@ -48,6 +48,7 @@ To do this execute the following commands from the projects root directory.
 mkdir build
 cd build
 cmake .. -G Ninja -DCODEGEN_SHORTEN=ON
+cmake --build . --parallel 12 --config Release
 ```
 
 if the process completes without any issues, navigate back to the projects root directory (using `cd ..`). 
