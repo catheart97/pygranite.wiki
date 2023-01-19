@@ -12,9 +12,11 @@ macOS is not supported.
 * At least 16GB RAM
 * Visual Studio 2022
 * Python $\geq$ 3.6 
-* cmake >= 3.18
-* ninja in PATH (run in native x64 dev prompt)
+* cmake >= 3.12
+* ninja
 * At least 2-3 hours of your time 
+
+Every command needs to be run from a native x64 dev cmd prompt.
 
 **NOTE** You might have to remove or move the python debugging libraries (which should be in PYTHON_INSTALL_DIR/libs), because pybind11 might not be able to resolve the correct library. 
 
@@ -22,10 +24,11 @@ macOS is not supported.
 
 * CUDA compatible Linux distribution
 * CUDA capable GPU (compute capability $\geq$ 7.5)
-* At least 16GB RAM
 * CUDA Toolkit 12.0
+* At least 16GB RAM
 * Python >= 3.6 with pip
-* cmake >= 3.18
+* cmake >= 3.12
+* ninja
 * At least 2-3 hours of your time 
 
 **NOTE** Depending on your distribution and/or configuration you might have to change usages of `python` to `python3` and `pip` to `pip3`.
