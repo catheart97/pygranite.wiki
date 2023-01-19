@@ -66,7 +66,7 @@ to install the package (in development mode).
 To create an installable wheel run:
 
 ```sh
-python setup.py bdist_wheel
+python -m build -w -n
 ```
 
 This will create the wheel for your platform in the folder `dist`.
