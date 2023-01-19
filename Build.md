@@ -47,7 +47,7 @@ To do this execute the following commands from the projects root directory.
 ```sh
 mkdir build
 cd build
-cmake .. # WINDOWS: generator should be Ninja
+cmake .. -G Ninja -DCODEGEN_SHORTEN=ON
 ```
 
 if the process completes without any issues, navigate back to the projects root directory (using `cd ..`). 
