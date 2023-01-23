@@ -80,7 +80,7 @@ The first method `step` will be called by the algorithm request an increment to 
         return False
 ```
 
-The second method `windfield` is a little bit more complex. First we have to get our next file, load the dataset using the `netCDF4` library an than we have to return the data as numpy arrays.
+The second method `windfield` is a little bit more complex. First we have to get our next file, load the dataset using the `netCDF4` library and than we have to return the data as numpy arrays.
 First we get our file by writing additional methods `nextFile` and `increment`.
 
 ```python
