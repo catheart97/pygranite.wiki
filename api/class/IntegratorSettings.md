@@ -149,7 +149,7 @@ SaveInterval : int = 1
 Determines in which steps particle positions should be saved.
 * 0 $\Rightarrow$ Save only last
 * 1 $\Rightarrow$ Save all
-* 2 $\Rightarrow$ Save every second
+* 2 $\Rightarrow$ Save every 2 steps (aka 2* delta_t)
 * ...
 
 <p>&nbsp;</p>
